@@ -1,0 +1,52 @@
+body{
+  background-image: url(../images/Hero.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  min-height: 100vh;
+  margin:0;
+}
+
+
+
+.panel{
+  position: fixed;
+  top: 80px;     
+  left: 20px;    
+  right: 20px;   
+  bottom: 20px;  
+  background: #fff;
+  border-radius: 24px;
+  overflow: auto;   
+  padding: 8px;     
+  display:flex;
+  flex-direction: column;
+}
+
+
+.comentario.card{
+  border-radius: 16px;
+  font-family: 'Times New Roman', Times, serif;
+  
+}
+
+
+
+.comentario-texto{
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+
+.volver{
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+}
+
+#form-comentario{
+  margin-top: auto;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 700;
+}

@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Smart Events Comentarios</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="{% static 'core/css/bootstrap.css' %}" rel="stylesheet">
+        <link href="{% static 'core/css/estilosComentario.css' %}" rel="stylesheet">
+    </head>
+    <body>
+
+    <section class="panel">
+        <div class="container py-3" style="max-width: 900px;">
+            <h1 class="h4 mb-3 text-center">Comentarios Anonimos</h1>
+
+            <section class="vstack gap-3 mt-4" id="lista-comentarios" aria-live="polite"></section>
+            
+            <form id="form-comentario" class="card p-3 shadow-sm">
+                <label for="texto" class="form-label mb-2">Escribe tu Comentario</label>
+                <textarea id="texto" class="form-control mb-2" rows="3" placeholder="Escribe Aqui..."></textarea>
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="button" id="limpiar" class="btn btn-outline-secondary">Limpiar</button>
+                    <button type="submit" id="publicar" class="btn btn-primary" disabled>Publicar</button>
+                </div>
+                <small id="msg" class="text-danger d-none mt-2">Escribe Algo Antes de Publicar</small>
+            </form>
+        </div>
+    </section>
+
+    <a id="btn-volver" class="btn btn-secondary btn-lg volver">Volver</a>
+
+
+        <script src="{% static 'core/js/bootstrap.js' %}"></script>
+        <script src="{% static 'core/js/scriptComentario.js' %}"></script>
+    </body>
+</html>

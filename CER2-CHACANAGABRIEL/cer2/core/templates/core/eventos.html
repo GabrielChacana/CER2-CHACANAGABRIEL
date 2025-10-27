@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Listado de Eventos</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <link href="{% static 'core/css/estilosEvento.css' %}" rel="stylesheet">
+        <link href="{% static 'core/css/bootstrap.css' %}" rel="stylesheet">
+        
+    </head>
+    <body>
+        
+        <main class="min-vh-100 d-flex align-items-center justify-content-center">
+            <div class="container">
+
+                <div class="row row-cols-1 row-cols-md-3 g-5 justify-content-center">
+                    
+                    {% for evento in eventos %}
+                    <div class="col d-flex">
+                        <div class="card panel flex-fill text-center">
+                            
+                            <h2 class="paneles">{{ evento.titulo }}</h2>
+                            
+                            {% if evento.imagen_nombre %}
+                                <img src="{% static 'core/images/' %}{{ evento.imagen_nombre }}" alt="{{ evento.titulo }}">
+                            {% endif %}
+                            
+                            <h4 class="mb-0 fw-semibold paneles">{{ evento.descripcion }}</h4>
+
+
+                            <div class="mt-auto p-3">
+                                <p class="paneles">Plazas: {{ evento.plazas_disponibles }}</p>
+
+                                {% if user.is_authenticated %}
+                                    
+                                    {% if evento.id in eventos_inscritos_ids %}
+                                        
+                                        <form method="POST" action="{% url 'anular_evento' evento.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-danger mt-2 w-100">Anular Inscripción</button>
+                                        </form>
+
+                                    {% else %}
+
+                                        {% if evento.plazas_disponibles > 0 %}
+                                            <form method="POST" action="{% url 'registrar_evento' evento.id %}">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-primary mt-2 w-100">Inscribirse</button>
+                                            </form>
+                                        {% else %}
+                                            <button type="button" class="btn btn-secondary mt-2 w-100" disabled>Cupos Agotados</button>
+                                        {% endif %}
+
+                                    {% endif %}
+
+                                {% else %}
+                                    
+                                    <a href="{% url 'login' %}" class="btn btn-outline-primary mt-2 w-100">
+                                        Inicia sesión para inscribirte
+                                    </a>
+                                    
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+
+        <div class="position-fixed bottom-0 start-50 translate-middle-x mb-3 z-3 d-flex gap-2"
+            style="width: min(90vw, 420px);">
+            <a href = "{% url 'home' %}" id="volver" class="btn btn-primary btn-lg flex-fill fuente">volver</a>
+            <a href = "{% url 'comentario' %}" id="comentar" class="btn btn-primary btn-lg flex-fill fuente">comentar</a>
+        </div>
+
+        <script src="{% static 'core/js/scriptEvento.js' %}"></script>
+    </body>
+</html>

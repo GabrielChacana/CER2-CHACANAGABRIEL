@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Smart Events GCH</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="{% static 'core/css/estilosHero.css' %}" rel="stylesheet">
+    </head>
+    <body>
+        
+        <aside id="panel" aria-labelledby="titulo">
+
+            <img src="{% static 'core/images/logousm.png' %}" alt="logo usm" class="logo">
+            <h1 id="titulo">info</h1>
+            <h3 id="informacion" class="descripcion"><br></h3>
+
+
+            <div id="cuentaAtras" class="descripcion">
+                Tu contador es mio...
+            </div>
+
+            <br>
+
+            {% if user.is_authenticated %}
+            <h3>Bienvenid@ ^^ {{ user.username }}</h3>
+             {% endif %}
+
+            <a href = "{% url 'eventos' %}"><button id="btn">Eventos</button></a>
+
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" id="btnlogout">Cerrar Sesión</button>
+            </form>
+
+
+            {% else %}
+            <a href = "{% url 'login' %}"><button id="btnlog">Iniciar Sesion</button></a>
+
+            <a href = "{% url 'registro' %}"><button id="btnreg">Crear Cuenta</button></a>
+
+            {% endif %}
+
+        </aside>
+
+        
+
+        <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/utc.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/timezone.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/duration.js"></script>
+    
+        {% load static %}
+        <script src="{% static 'core/js/scriptHero.js' %}"></script>
+
+    </body>
+</html>
